@@ -29191,6 +29191,48 @@ html[data-perf-mode="true"] .hero-card.taunt-blocked-hover {
     .nb-atlas-sub{font-size:11.5px;color:#d9a441;font-weight:700}
     .nb-atlas-win{font-size:12px;line-height:1.6;color:#e6cfa8;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 
+/* ===== 打法推演 ===== */
+    .nb-adv{border-radius:8px;border:1px solid #d9a441;background:linear-gradient(180deg,rgba(217,164,65,.2),rgba(217,164,65,.07));padding:8px 9px;font-size:12px;line-height:1.55;color:#f7e6c8}
+    .nb-adv.is-win{border-color:#6fd16f;background:rgba(60,140,60,.28)}
+    .nb-adv.is-danger{border-color:#ff8a4d;background:rgba(170,60,20,.26)}
+    .nb-adv.is-stale ol,.nb-adv.is-stale .nb-adv-sum,.nb-adv.is-stale .nb-adv-more{opacity:.45}
+    .nb-adv h4{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin:0 0 6px;font-size:13px;line-height:1.4;color:#ffe2a8}
+    .nb-adv h4 button{flex:none;padding:2px 7px;border-radius:999px;border:1px solid rgba(255,226,168,.45);background:transparent;color:#cdb48f;font-size:10.5px;font-weight:700;cursor:pointer}
+    .nb-adv h4 button.is-on{background:#d9a441;color:#2a1405}
+    .nb-adv p{margin:0}
+    .nb-adv ol{margin:0;padding:0;list-style:none;counter-reset:nb;display:flex;flex-direction:column;gap:6px}
+    .nb-adv ol li{position:relative;padding-left:23px;counter-increment:nb}
+    .nb-adv ol li::before{content:counter(nb);position:absolute;left:0;top:1px;width:17px;height:17px;border-radius:50%;background:rgba(0,0,0,.35);color:#ffe2a8;font-size:11px;font-weight:800;line-height:17px;text-align:center}
+    .nb-adv ol li.is-now::before{background:#ffd24d;color:#2a1405}
+    .nb-adv ol b{display:block;color:#fff6e2}
+    .nb-adv ol span{display:block;color:#ecd6b0}
+    .nb-adv ol em{display:block;font-style:normal;color:#a9d0ff;margin-top:1px}
+    .nb-adv-sum{margin-top:7px!important;padding-top:6px;border-top:1px dashed rgba(224,184,108,.4);color:#ffe2a8}
+    .nb-adv-note{margin-top:5px!important;color:#ffc27a}
+    .nb-adv-more{margin-top:7px}
+    .nb-adv-more summary{cursor:pointer;font-weight:700;color:#ffd98a}
+    .nb-adv-more h5{margin:6px 0 3px;font-size:12px;color:#ffd98a}
+    .nb-adv-more ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px}
+    .nb-adv-more li b,.nb-adv-alt b{color:#fff1d2}
+    .nb-adv-alt{padding:5px 7px;border-radius:6px;background:rgba(0,0,0,.24);margin-bottom:4px}
+    .nb-adv-alt span,.nb-adv-alt small{display:block}
+    .nb-adv-alt small{font-size:11.5px;color:#d9c19a}
+    .nb-adv-later{margin-top:5px!important;color:#d9c19a}
+    .nb-adv-foot{margin-top:6px!important;font-size:11px;color:#b79f78}
+    #newbie-coach:not(.is-floating):has(.nb-adv){max-height:76%}
+    #newbie-coach.is-floating.is-playing{z-index:60}
+    html[data-layout-mode="mobile-portrait"] #newbie-coach.is-floating:not(.is-collapsed){top:22%;left:6px;right:6px;width:auto;max-height:52%}
+    html[data-layout-mode="mobile-landscape"] #newbie-coach.is-floating:not(.is-collapsed){top:6px;width:min(340px,46vw);max-height:calc(100% - 12px)}
+    html body #arena-root .nb-next-src.nb-next-src.nb-next-src{outline:4px solid #ffd24d!important;outline-offset:2px;border-radius:12px;box-shadow:0 0 0 5px rgba(255,210,77,.95),0 0 26px 9px rgba(255,190,40,.85)!important;animation:nbNext 1.3s ease-in-out infinite}
+    html body #arena-root .nb-next-tgt.nb-next-tgt.nb-next-tgt{outline:3px dashed #ff5a3c!important;outline-offset:3px;border-radius:12px}
+    .minion-card.nb-next-src,.minion-card.nb-next-tgt{border-radius:50%/46%}
+    .hero-power-btn.nb-next-src{border-radius:50%}
+    @keyframes nbNext{50%{outline-color:#fff3b8;outline-offset:5px}}
+    @media (prefers-reduced-motion:reduce){html body #arena-root .nb-next-src.nb-next-src.nb-next-src{animation:none}}
+    /* 悬停大卡会弹在左侧随从上方并挡住点击（原版问题）：正文不接收鼠标，只留拖动条可用 */
+    #card-preview.visible:not(.ml-longpress-open){pointer-events:none!important}
+    #card-preview.visible:not(.ml-longpress-open) .card-preview-drag-bar{pointer-events:auto}
+
     #newbie-coach{flex:none;display:flex;flex-direction:column;max-height:58%;margin:8px 8px 4px;border-radius:9px;border:1px solid #c9954b;background:linear-gradient(180deg,rgba(64,40,18,.96),rgba(34,21,10,.96));box-shadow:0 4px 14px rgba(0,0,0,.4);color:#f2dabb;overflow:hidden}
     #newbie-coach[hidden]{display:none}
     #newbie-coach.has-urgent{border-color:#ff8a4d;box-shadow:0 0 0 1px rgba(255,138,77,.5),0 4px 16px rgba(255,100,40,.25)}
@@ -82331,7 +82373,7 @@ html[data-perf-mode="true"] .hero-card.taunt-blocked-hover {
           <small id="menu-player-deck-badge"></small>
           <div id="menu-player-preview"></div>
           <button id="btn-deck-guide" type="button">📘 这套卡组怎么玩？</button>
-          <label class="nb-coach-toggle"><input type="checkbox" id="newbie-coach-toggle" checked> 新手助手：对局中给出换牌、出牌、斩杀提示</label>
+          <label class="nb-coach-toggle"><input type="checkbox" id="newbie-coach-toggle" checked> 新手助手：推演每回合怎么打最好，并说明为什么</label>
           <small id="inn-stage-summary"></small>
           <div id="menu-player-ban-warning" hidden></div>
           <div class="inn-row">
@@ -83032,7 +83074,7 @@ html[data-perf-mode="true"] .hero-card.taunt-blocked-hover {
         <!-- Tab 1: 基础对战 -->
         <!-- Tab 0a: 游戏介绍（回坑玩家规则回顾） -->
         <section id="guide-panel-intro" class="guide-panel active" role="tabpanel" aria-labelledby="guide-tab-intro" data-guide-panel="intro">
-          <p class="guide-lead">💡 对局中默认开启<strong>新手助手</strong>：换牌时告诉你留哪张，每回合提示可出的牌、嘲讽、斩杀和危险，结束回合前提醒你还有没用的法力。可在出战设置里关闭。</p>
+          <p class="guide-lead">💡 对局中默认开启<strong>新手助手</strong>：换牌时告诉你留哪张；每回合用真实规则把各种打法试一遍，给出<strong>推荐打法、每一步的理由、为什么不那样打</strong>，并在场上标出下一步（金框是用谁，红框是打谁）。它看不到对手的手牌和奥秘，算的是眼前局面的最优，仅供学习参考。可在出战设置里关闭。</p>
           <p class="guide-lead">一句话概括：两位英雄各带一套 <strong>30 张牌</strong>，轮流出牌、召唤随从、施放法术，先把对方英雄 <strong>30 点生命</strong>打到 0 的一方获胜。下面是重新上手需要记起来的全部规则。</p>
           <div class="guide-card-grid">
             <article class="guide-card">
@@ -113111,6 +113153,759 @@ if (typeof module !== 'undefined' && module.exports) {
   <!-- =========================================================================
        LAYER 4: UI CONTROLLER, POINTER DRAG, SVG ARROW & RENDERER
        ========================================================================= -->
+<script id="turn-advisor-module">
+/* =============================================================================
+   打法推演（无 DOM，可在 Worker / Node / 主线程运行）
+   思路：复制局面 → 用真实规则引擎把各种打法打一遍 → 模拟对面场上随从反打 → 比较
+   公平性：我方牌库顺序、对手手牌与牌库先打乱，对手奥秘移除，推演不会“偷看”
+   ============================================================================= */
+function createTurnAdvisor(E, registry, heroRegistry) {
+  const TV = E.TargetValidator;
+  const ai = new E.RuleBasedAI(registry, heroRegistry, { difficulty: 'legend' });
+  const ME = 'PLAYER';
+  const OP = 'AI';
+  const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  const num = (v) => Number(v) || 0;
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  const shuffle = (a) => {
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const defOf = (id) => (registry.has(id) ? registry.get(id) : null);
+  const alive = (p) => p.board.filter((m) => m.health > 0 && !TV.isMinionDormantOrPermanent(m));
+  const ehp = (h) => Math.max(0, num(h.health)) + num(h.armor);
+
+  function mask(state) {
+    const s = clone({ ...state, logs: [] });
+    shuffle(s.players[ME].deck);
+    const o = s.players[OP];
+    const n = o.hand.length;
+    const pool = shuffle(o.hand.concat(o.deck));
+    o.hand = pool.slice(0, n);
+    o.deck = pool.slice(n);
+    o.secrets = [];
+    return s;
+  }
+
+  let dispatches = 0;
+  function run(state, action) {
+    dispatches += 1;
+    const sim = new E.GameEngine(registry, heroRegistry, { deferInit: true });
+    sim.state = clone(state);
+    sim.getState = () => sim.state;
+    sim._addLog = () => {};
+    const emit = sim._emitEvent.bind(sim);
+    sim._emitEvent = (ev) => {
+      if (['onDraw', 'onTransformed', 'onReturnedToHand', 'onEntomb'].includes(ev.type)) emit(ev);
+    };
+    try {
+      if (!sim.dispatch(action).ok) return null;
+      for (let k = 0; k < 60 && sim.state.phase === 'PLAYING'; k++) {
+        if (sim.state.pendingRandomCastChain) {
+          if (!sim.dispatch({ type: 'STEP_RANDOM_CAST_CHAIN', playerId: ME }).ok) return null;
+        } else if (sim.state.pendingTracking) {
+          const pid = sim.state.pendingTracking.playerId;
+          const pick = ai.chooseNextAction({ ...sim.state, activePlayerId: pid }, pid);
+          if (!pick || pick.type !== 'RESOLVE_TRACKING' || !sim.dispatch(pick).ok) return null;
+        } else break;
+      }
+      return sim.state;
+    } catch (_e) {
+      return null;
+    }
+  }
+
+  /* ---------- 局面评分（只用于排序，不展示给玩家） ---------- */
+  const hpWorth = (x) => 42 * Math.log(1 + Math.max(0, x) / 8);
+  function holdWorth(c) {
+    const d = defOf(c.cardId);
+    if (!d) return 6;
+    const cost = num(d.cost);
+    if (d.name === '幸运币') return 4.5;
+    if (d.isQuest) return 2;
+    if (d.type === 'MINION') {
+      const bc = (d.keywords || []).includes('BATTLECRY') ? 1.5 : 0;
+      return T.hold + 0.7 * cost + bc;
+    }
+    if (d.type === 'HERO') return 12;
+    if (d.type === 'SECRET') return 4 + 0.6 * cost;
+    if (d.type === 'WEAPON') return 4 + 1.6 * cost;
+    return 4 + 2.1 * cost;
+  }
+  function cardBuff(c) {
+    let n = num(c.inHandAttackBonus);
+    if (c.handDeckBuff && typeof c.handDeckBuff === 'object') for (const x of Object.values(c.handDeckBuff)) if (typeof x === 'number') n += x;
+    return n;
+  }
+  const T = { waste: 1.2, hold: 4, my: 1, op: 1.1, card: 7.5 };
+  function score(s, ctx) {
+    const me = s.players[ME];
+    const op = s.players[OP];
+    if (me.hero.health <= 0) return -10000;
+    if (op.hero.health <= 0) return 10000;
+    let v = 0;
+    const threat = (m) => (TV.isMinionDormantOrPermanent(m) ? 4 : ai._minionThreat(s, m));
+    for (const m of me.board) v += threat(m) * T.my;
+    for (const m of op.board) v -= threat(m) * T.op;
+    v += hpWorth(ehp(me.hero)) * ctx.defend - hpWorth(ehp(op.hero)) * ctx.aggro;
+    for (const c of me.hand) {
+      v += ctx.known.has(c.instanceId) ? holdWorth(c) : T.card;
+      v += cardBuff(c) * 0.9;
+    }
+    for (const c of me.deck) if (c.handDeckBuff || c.inHandAttackBonus) v += cardBuff(c) * 0.25;
+    if (me.cthunBuff) v += (num(me.cthunBuff.atk) + num(me.cthunBuff.hp)) * 0.7;
+    v += num(me.jadeGolemCount) * 2 + num(me.extraTurnsQueued) * 45 + (me.razaHeroPowerFree && !ctx.raza ? 14 : 0);
+    if (me.hand.length >= 9) v -= (me.hand.length - 8) * 4;
+    v -= op.hand.length * 5;
+    const wp = (w) => (w && TV.isWeaponAlive(w) ? num(w.attack) * Math.min(3, num(w.durability)) * 1.5 + 1 : 0);
+    v += wp(me.weapon) - wp(op.weapon) * 1.2;
+    v += me.secrets.length * 8 + (me.activeQuest ? 10 + (num(me.activeQuest.progress) / Math.max(1, num(me.activeQuest.target))) * 14 : 0);
+    v += num(me.maxMana) * 5 - num(op.maxMana) * 3 - num(me.overload) * 2.2;
+    if (me.hero.portraitCardId && !ctx.heroCard) v += 16;
+    if (me.board.length > 4 && num(op.maxMana) >= 4) v -= (me.board.length - 4) * 3;
+    v -= num(me.mana) * T.waste;
+    if (me.deck.length <= 2) v -= (3 - me.deck.length) * 3;
+    return v;
+  }
+
+  /* ---------- 合法动作 ---------- */
+  function actions(s, ctx) {
+    const out = [];
+    const p = s.players[ME];
+    const seen = new Set();
+    for (const c of p.hand) {
+      if (!ctx.known.has(c.instanceId)) continue;
+      const def = defOf(c.cardId);
+      if (!def) continue;
+      const key = JSON.stringify({ ...c, instanceId: 0, playOrder: 0, drawnTurn: 0 });
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const add = (ck, choiceIndex) => {
+        if (!ck.playable) return;
+        const base = { type: 'PLAY_CARD', playerId: ME, cardInstanceId: c.instanceId };
+        if (choiceIndex !== null) base.choiceIndex = choiceIndex;
+        if (def.type === 'MINION') base.insertIndex = ai._chooseBestInsertIndex(s, ME, def);
+        if (ck.needsTarget) for (const t of ck.validTargets) out.push({ ...base, targetId: t });
+        else out.push(base);
+      };
+      const ck = TV.checkCardPlayable(s, ME, c.instanceId, registry, null);
+      if (ck.playable && ck.needsChoice) ck.choices.forEach((_x, i) => add(TV.checkCardPlayable(s, ME, c.instanceId, registry, i), i));
+      else add(ck, null);
+    }
+    const hp = TV.checkHeroPowerUsable(s, ME);
+    if (hp.playable) {
+      const base = { type: 'USE_HERO_POWER', playerId: ME };
+      if (hp.needsTarget) for (const t of hp.validTargets) out.push({ ...base, targetId: t });
+      else out.push(base);
+    }
+    const atk = (id) => {
+      for (const t of TV.getValidAttackTargets(s, id)) out.push({ type: 'ATTACK', playerId: ME, attackerId: id, targetId: t });
+    };
+    for (const m of p.board) if (TV.canMinionAttack(s, m)) atk(m.instanceId);
+    if (TV.heroCanAttack(s, ME)) atk(p.hero.entityId);
+    return out;
+  }
+  function sig(s) {
+    const side = (p) =>
+      p.board.map((m) => [m.cardId, m.attack, m.health, m.hasDivineShield ? 1 : 0, m.isFrozen ? 1 : 0, m.isSilenced ? 1 : 0, m.canAttack ? 1 : 0, num(m.attacksThisTurn)].join(':')).join(',') +
+      `|${ehp(p.hero)}|${p.weapon ? p.weapon.attack + '/' + p.weapon.durability : ''}|${p.secrets.length}|${p.hand.length}`;
+    const p = s.players[ME];
+    return `${p.mana}|${p.heroPowerUsedThisTurn ? 1 : 0}|${num(p.heroAttacksThisTurn)}|${p.hand.map((c) => c.cardId).sort().join()}#${side(p)}#${side(s.players[OP])}`;
+  }
+  function readyDamage(s) {
+    const p = s.players[ME];
+    let d = 0;
+    for (const m of p.board) if (TV.canMinionAttack(s, m)) d += num(m.attack) * Math.max(1, TV.getMinionMaxAttacks(m) - num(m.attacksThisTurn));
+    if (TV.heroCanAttack(s, ME)) d += num(TV.getHeroAttack(p));
+    return d;
+  }
+
+  /* ---------- 对面反打：只用已经在场上的东西 ---------- */
+  function respond(s) {
+    let cur = run(s, { type: 'END_TURN', playerId: ME });
+    if (!cur) return s;
+    if (cur.phase !== 'PLAYING') return cur;
+    for (let k = 0; k < 10 && cur.phase === 'PLAYING' && cur.activePlayerId === OP; k++) {
+      let act = null;
+      try {
+        const arch = ai._detectArchetype(cur, OP);
+        act = ai._chooseBestAttack(cur, OP, cur.players[ME], arch, ai._assessPosture(cur, OP, cur.players[ME], arch));
+      } catch (_e) {
+        act = null;
+      }
+      if (act && act.action) act = act.action;
+      if (!act || act.type !== 'ATTACK') break;
+      const nx = run(cur, act);
+      if (!nx) break;
+      cur = nx;
+    }
+    return cur;
+  }
+
+  function snapshot(s) {
+    const me = s.players[ME];
+    const op = s.players[OP];
+    const list = (p) => alive(p).map((m) => ({ id: m.instanceId, cardId: m.cardId, name: m.name, atk: num(m.attack), hp: num(m.health), taunt: m.keywords.includes('TAUNT') && !m.keywords.includes('STEALTH'), shield: !!m.hasDivineShield, frozen: !!m.isFrozen, silenced: !!m.isSilenced, worth: ai._minionThreat(s, m) }));
+    const mine = list(me);
+    const foes = list(op);
+    return {
+      phase: s.phase, myHp: me.hero.health <= 0 ? 0 : ehp(me.hero), opHp: op.hero.health <= 0 ? 0 : ehp(op.hero), mine, foes,
+      myAtk: mine.reduce((a, m) => a + m.atk, 0), foeAtk: foes.reduce((a, m) => a + m.atk, 0) + (op.weapon ? num(op.weapon.attack) : 0),
+      opHand: op.hand.length, hand: me.hand.length, handIds: me.hand.map((c) => c.instanceId), mana: num(me.mana), maxMana: num(me.maxMana), deck: me.deck.length, armor: num(me.hero.armor),
+      opDead: (op.deadMinionsThisGame || []).length, secrets: me.secrets.length, weapon: me.weapon ? `${me.weapon.attack}/${me.weapon.durability}` : '', heroAtk: num(TV.getHeroAttack(me)), quest: me.activeQuest ? 1 : 0,
+    };
+  }
+
+  /* 从头把一套动作打一遍；中途因随机结果打不下去就停在那里 */
+  function play(root, acts, keep) {
+    let s = mask(root);
+    const snaps = keep ? [snapshot(s)] : null;
+    let done = 0;
+    for (const a of acts) {
+      if (s.phase !== 'PLAYING') break;
+      const nx = run(s, a);
+      if (!nx) break;
+      s = nx;
+      done += 1;
+      if (keep) snaps.push(snapshot(s));
+    }
+    return { s, snaps, done };
+  }
+  function judge(root, acts, ctx, samples) {
+    let v = 0;
+    let wins = 0;
+    let deaths = 0;
+    let best = null;
+    const ends = [];
+    for (let i = 0; i < samples; i++) {
+      const r = play(root, acts, true);
+      const over = r.s.phase !== 'PLAYING';
+      const af = over ? r.s : respond(r.s);
+      const val = r.done < acts.length && !over ? Math.min(score(af, ctx), 9000) - 6 : score(af, ctx);
+      if (r.s.players[OP].hero.health <= 0 && r.s.players[ME].hero.health > 0) wins += 1;
+      if (af.players[ME].hero.health <= 0) deaths += 1;
+      v += Math.max(-600, Math.min(1500, val));
+      const rec = { snaps: r.snaps, end: r.snaps[r.snaps.length - 1], after: snapshot(af), done: r.done, val };
+      ends.push(rec);
+      if (!best || rec.done > best.done) best = rec;
+    }
+    return { acts, v: v / samples, wins, deaths, samples, rec: best, ends };
+  }
+
+  /* ---------- 主搜索 ---------- */
+  async function search(root, opt) {
+    const t0 = now();
+    dispatches = 0;
+    const budget = opt.budget || 1500;
+    let last = now();
+    const breathe = async () => {
+      if (now() - last > (opt.slice || 25)) {
+        await opt.tick();
+        last = now();
+        if (opt.cancelled && opt.cancelled()) throw new Error('cancelled');
+      }
+    };
+    const st = root.players[ME];
+    const style = opt.style || '中速';
+    const ctx = {
+      known: new Set(st.hand.map((c) => c.instanceId)),
+      aggro: /快攻/.test(style) ? 1.3 : /控制/.test(style) ? 0.8 : 1,
+      defend: /快攻/.test(style) ? 0.85 : /控制/.test(style) ? 1.15 : 1,
+      heroCard: !!st.hero.portraitCardId,
+      raza: !!st.razaHeroPowerFree,
+    };
+    const base = mask(root);
+    const pool = new Map();
+    const push = (node) => {
+      const o = pool.get(node.k);
+      if (!o || node.v > o.v) pool.set(node.k, node);
+    };
+    const beam = async (width, depth, limit, rank) => {
+      let layer = [{ s: base, acts: [], v: score(base, ctx), k: sig(base) }];
+      push(layer[0]);
+      const visited = new Set([layer[0].k]);
+      for (let d = 0; d < depth && layer.length; d++) {
+        const next = [];
+        for (const n of layer) {
+          if (now() - t0 > limit) return;
+          for (const a of actions(n.s, ctx)) {
+            await breathe();
+            const s = run(n.s, a);
+            if (!s) continue;
+            const k = sig(s);
+            if (visited.has(k)) continue;
+            visited.add(k);
+            const c = { s, acts: n.acts.concat([a]), v: score(s, ctx), k };
+            push(c);
+            if (s.phase === 'PLAYING') next.push(c);
+            else if (c.v >= 10000 && rank === lethalRank) return;
+          }
+        }
+        for (const c of next) c.r = rank(c);
+        next.sort((a, b) => b.r - a.r);
+        layer = next.slice(0, width);
+      }
+    };
+    const lethalRank = (c) => {
+      const o = c.s.players[OP];
+      const wall = alive(o).filter((m) => m.keywords.includes('TAUNT') && !m.keywords.includes('STEALTH')).reduce((a, m) => a + m.health + 3, 0);
+      return readyDamage(c.s) - ehp(o.hero) - wall * 1.2 + num(c.s.players[ME].mana) * 0.5;
+    };
+    const mainRank = (c) => c.v + num(c.s.players[ME].mana) * 1.6 + readyDamage(c.s) * 0.5;
+    const oppHp = ehp(root.players[OP].hero);
+    if (readyDamage(base) + num(st.mana) * 3.4 + 7 >= oppHp) await beam(10, 12, budget * 0.35, lethalRank);
+    const lethalFound = [...pool.values()].some((c) => c.v >= 10000);
+    if (!lethalFound) await beam(opt.width || 12, 14, budget * 0.72, mainRank);
+
+    let cands = [...pool.values()].sort((a, b) => b.v - a.v || a.acts.length - b.acts.length);
+    const idle = cands.find((c) => !c.acts.length);
+    const short = cands.slice(0, 12);
+    const want = (f) => {
+      const c = cands.filter((x) => x.acts.length).sort((a, b) => f(b) - f(a))[0];
+      if (c && !short.includes(c)) short.push(c);
+    };
+    want((c) => -ehp(c.s.players[OP].hero) * 100 + c.v);
+    want((c) => -alive(c.s.players[OP]).reduce((a, m) => a + num(m.attack), 0) * 100 + c.v);
+    if (idle && !short.includes(idle)) short.push(idle);
+    const seed = opt.seed && opt.seed.length ? { acts: opt.seed, seed: true } : null;
+    if (seed) short.push(seed);
+    const judged = [];
+    for (const c of short) {
+      if (judged.length >= 3 && now() - t0 > budget * 0.95 && c !== idle) continue;
+      await breathe();
+      const j = judge(root, c.acts, ctx, 2);
+      if (c.seed) {
+        if (j.rec.done < c.acts.length) continue;
+        j.v += 2.5;
+      }
+      judged.push(j);
+    }
+    judged.sort((a, b) => b.v - a.v || a.acts.length - b.acts.length);
+    for (let i = 0; i < Math.min(4, judged.length); i++) {
+      await breathe();
+      const j = judge(root, judged[i].acts, ctx, 5);
+      judged[i] = { ...j, v: (j.v * 5 + judged[i].v * 2) / 7, wins: j.wins + judged[i].wins, deaths: j.deaths + judged[i].deaths, samples: 7, ends: j.ends.concat(judged[i].ends) };
+    }
+    judged.sort((a, b) => b.v - a.v || a.acts.length - b.acts.length);
+    const best = judged[0];
+    const idleJ = judged.find((j) => !j.acts.length) || judge(root, [], ctx, 2);
+    return { ctx, best, judged, idle: idleJ, cands, breathe, ms: () => Math.round(now() - t0), nodes: () => dispatches };
+  }
+  /* =========================================================================
+     解释层：所有“为什么”都来自推演结果的对比
+     ========================================================================= */
+  const avg = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0);
+  const r0 = (x) => Math.round(x);
+  const names = (a) => {
+    const m = new Map();
+    for (const x of a) m.set(x, (m.get(x) || 0) + 1);
+    const l = [...m].map(([n, k]) => (k > 1 ? `${n}×${k}` : n));
+    return l.length > 4 ? l.slice(0, 4).join('、') + ' 等' : l.join('、');
+  };
+  const body = (m) => `${m.name}（${m.atk}/${m.hp}）`;
+  const mean = (j, k, f) => avg(j.ends.map((e) => f(e[k])));
+
+  /* 多数样本里都还在的敌方随从，避免把随机冒出来的东西当成结论 */
+  function steadyFoes(j) {
+    const m = new Map();
+    for (const e of j.ends) for (const f of e.end.foes) {
+      const k = f.id + f.cardId;
+      const o = m.get(k) || { f, n: 0 };
+      o.n += 1;
+      m.set(k, o);
+    }
+    return [...m.values()].filter((o) => o.n >= j.ends.length * 0.6).map((o) => o.f);
+  }
+  /* alt 相对 best 差在哪（返回玩家能看懂的短句） */
+  function worse(alt, best) {
+    const out = [];
+    const bf = new Set(best.ends.flatMap((e) => e.end.foes.map((m) => m.id)));
+    const left = steadyFoes(alt).filter((m) => !bf.has(m.id));
+    if (left.length) out.push(`对面会多留下 ${left.slice(0, 3).map(body).join('、')}`);
+    const am = new Set(alt.rec.end.mine.map((m) => m.cardId + m.name));
+    const lost = best.rec.end.mine.filter((m) => !am.has(m.cardId + m.name));
+    if (lost.length && alt.rec.end.mine.length < best.rec.end.mine.length) out.push(`你场上会少 ${lost.slice(0, 3).map(body).join('、')}`);
+    const face = r0(mean(alt, 'end', (e) => e.opHp) - mean(best, 'end', (e) => e.opHp));
+    if (face >= 2) out.push(`少打 ${face} 点脸`);
+    const hp = r0(mean(best, 'after', (e) => e.myHp) - mean(alt, 'after', (e) => e.myHp));
+    if (hp >= 2) out.push(`对面反打后你会多掉 ${hp} 点血`);
+    const dead = r0(mean(best, 'after', (e) => e.mine.length) - mean(alt, 'after', (e) => e.mine.length));
+    if (dead >= 1 && !lost.length) out.push(`对面反打后你会少留 ${dead} 个随从`);
+    const hand = r0(mean(best, 'end', (e) => e.hand) - mean(alt, 'end', (e) => e.hand));
+    if (hand >= 1) out.push(`手牌少 ${hand} 张`);
+    if (!left.length) {
+      const atk = r0(mean(alt, 'end', (e) => e.foeAtk) - mean(best, 'end', (e) => e.foeAtk));
+      if (atk >= 2) out.push(`对面场攻多 ${atk} 点`);
+    }
+    return out;
+  }
+  /* alt 比 best 好的地方，用来说清取舍 */
+  function better(alt, best) {
+    const out = [];
+    const face = r0(mean(best, 'end', (e) => e.opHp) - mean(alt, 'end', (e) => e.opHp));
+    if (face >= 2) out.push(`多打 ${face} 点脸`);
+    const af = new Set(alt.ends.flatMap((e) => e.end.foes.map((m) => m.id)));
+    const had = new Set(best.rec.snaps[0].foes.map((m) => m.id));
+    const more = steadyFoes(best).filter((m) => had.has(m.id) && !af.has(m.id));
+    if (more.length) out.push(`多解掉 ${more.slice(0, 2).map(body).join('、')}`);
+    const hand = r0(mean(alt, 'end', (e) => e.hand) - mean(best, 'end', (e) => e.hand));
+    if (hand >= 1) out.push(`多留 ${hand} 张手牌`);
+    return out;
+  }
+
+  function explain(root, res) {
+    const { best, ctx, idle } = res;
+    const start = snapshot(root);
+    const hero = { [root.players[ME].hero.entityId]: '自己的英雄', [root.players[OP].hero.entityId]: '敌方英雄' };
+    const opHero = root.players[OP].hero.entityId;
+    const handDef = new Map(root.players[ME].hand.map((c) => [c.instanceId, defOf(c.cardId)]));
+    const at = (i) => best.rec.snaps[Math.min(i, best.rec.snaps.length - 1)];
+    const find = (id, i) => {
+      for (let k = Math.min(i, best.rec.snaps.length - 1); k >= 0; k--) {
+        const m = best.rec.snaps[k].mine.concat(best.rec.snaps[k].foes).find((x) => x.id === id);
+        if (m) return m;
+      }
+      return null;
+    };
+    const label = (id, i) => hero[id] || (find(id, i) ? find(id, i).name : '目标');
+    const isFace = (a) => a.type === 'ATTACK' && a.targetId === opHero;
+    const cardName = (a) => (handDef.get(a.cardInstanceId) || {}).name || '这张牌';
+    const doText = (a, i) => {
+      const tg = a.targetId ? ` → ${label(a.targetId, i)}` : '';
+      if (a.type === 'ATTACK') return `${a.attackerId === root.players[ME].hero.entityId ? '英雄' : label(a.attackerId, i)} 攻击 ${label(a.targetId, i)}`;
+      if (a.type === 'USE_HERO_POWER') return `英雄技能「${root.players[ME].heroPower.name}」${tg}`;
+      const d = handDef.get(a.cardInstanceId) || {};
+      let t = `打出 ${d.name}`;
+      if (Number.isInteger(a.choiceIndex) && d.choices && d.choices[a.choiceIndex]) t += `（选「${d.choices[a.choiceIndex].name || d.choices[a.choiceIndex].description || a.choiceIndex + 1}」）`;
+      t += tg;
+      const b = at(i).mine;
+      if (d.type === 'MINION' && b.length && /相邻|左右|两侧/.test(String(d.description || ''))) {
+        const l = b[a.insertIndex - 1];
+        const r = b[a.insertIndex];
+        t += l && r ? `，放在 ${l.name} 和 ${r.name} 中间` : l ? `，放在 ${l.name} 右边` : r ? `，放在 ${r.name} 左边` : '';
+      }
+      return t;
+    };
+
+    /* 某一步在所有推演样本里的实际效果 */
+    const facts = (j, i) => {
+      const runs = j.ends.filter((e) => e.done > i).map((e) => [e.snaps[i], e.snaps[i + 1]]);
+      const n = runs.length || 1;
+      const f = { n, kills: [], lost: [], stolen: [], bounced: [], morph: [], hurt: [], frozen: [], silenced: [], grew: [], summon: [], face: [], heal: [], draw: [], mana: 0, secret: 0, weapon: '', random: false };
+      const tally = new Map();
+      const keys = new Set();
+      runs.forEach(([b, a], ri) => {
+        const am = new Map(a.mine.map((m) => [m.id, m]));
+        const af = new Map(a.foes.map((m) => [m.id, m]));
+        const hit = (kind, m, extra) => {
+          const k = kind + m.id;
+          const o = tally.get(k) || { kind, m, n: 0, extra };
+          o.n += 1;
+          tally.set(k, o);
+        };
+        const newFoes = a.foes.filter((m) => !b.foes.some((x) => x.id === m.id));
+        for (const m of b.foes) {
+          const x = af.get(m.id);
+          if (am.has(m.id)) hit('stolen', m);
+          else if (!x) {
+            if (a.opHand > b.opHand) hit('bounced', m);
+            else if (a.opDead === b.opDead && newFoes.length === 1 && a.foes.length === b.foes.length) hit('morph', m, newFoes[0]);
+            else hit('kills', m);
+          } else {
+            if (x.cardId !== m.cardId) hit('morph', m, x);
+            else if (x.hp < m.hp || (m.shield && !x.shield)) hit('hurt', m, x);
+            if (x.frozen && !m.frozen) hit('frozen', m);
+            if (x.silenced && !m.silenced) hit('silenced', m);
+          }
+        }
+        for (const m of b.mine) {
+          const x = am.get(m.id);
+          if (!x) hit('lost', m);
+          else if (x.atk > m.atk || x.hp > m.hp) hit('grew', m, x);
+        }
+        const born = a.mine.filter((m) => !b.mine.some((x) => x.id === m.id) && !b.foes.some((x) => x.id === m.id));
+        if (ri === 0) f.summon = born;
+        f.face.push(b.opHp - a.opHp);
+        f.heal.push(a.myHp - b.myHp);
+        const act = j.acts[i];
+        f.draw.push(a.hand - (b.hand - (act.type === 'PLAY_CARD' ? 1 : 0)));
+        f.mana = Math.max(f.mana, a.mana - b.mana);
+        f.crystal = a.maxMana - b.maxMana;
+        f.secret = a.secrets - b.secrets;
+        if (a.weapon && a.weapon !== b.weapon) f.weapon = a.weapon;
+        f.heroAtk = a.heroAtk - b.heroAtk;
+        const shape = (l) => l.map((m) => [m.cardId, m.atk, m.hp].join()).join(';');
+        keys.add([shape(a.mine), shape(a.foes), a.opHp, a.myHp].join('|'));
+      });
+      f.random = keys.size > 1;
+      f.randomSummon = runs.length > 1 && new Set(runs.map(([b, a]) => a.mine.filter((m) => !b.mine.some((x) => x.id === m.id)).map((m) => m.cardId).join())).size > 1;
+      for (const o of tally.values()) f[o.kind].push(o);
+      return f;
+    };
+    const often = (o, n) => (o.n >= n ? '' : `（${n} 次推演里 ${o.n} 次）`);
+    const range = (a) => {
+      const lo = Math.min(...a);
+      const hi = Math.max(...a);
+      return lo === hi ? `${lo}` : `${lo}～${hi}`;
+    };
+
+    const why = (a, i, f) => {
+      const t = [];
+      const d = a.type === 'PLAY_CARD' ? handDef.get(a.cardInstanceId) || {} : {};
+      if (f.kills.length > 1) t.push(`${f.kills.every((o) => o.n < f.n) ? '有机会解掉：' : `一次解掉 ${f.kills.length} 个：`}${f.kills.slice(0, 4).map((o) => body(o.m) + often(o, f.n)).join('、')}`);
+      if (a.type === 'ATTACK' && !isFace(a)) {
+        const me = find(a.attackerId, i);
+        const k = f.kills.find((o) => o.m.id === a.targetId);
+        const mineDies = f.lost.some((o) => o.m.id === a.attackerId);
+        if (k && f.kills.length < 2) {
+          if (!me) t.push(`用英雄的武器解掉 ${body(k.m)}，不用搭上随从`);
+          else if (!mineDies) t.push(`解掉 ${body(k.m)}，${me.name} 还能活下来，白赚`);
+          else if (k.m.worth > me.worth * 1.2) t.push(`用 ${body(me)} 换掉更强的 ${body(k.m)}，换得赚`);
+          else t.push(`用 ${body(me)} 一换一，换掉 ${body(k.m)}`);
+          if (k.m.taunt) t.push('解掉嘲讽后，后面才能打到别的目标');
+        } else if (!k) {
+          const h = f.hurt.find((o) => o.m.id === a.targetId);
+          const later = !best.rec.end.foes.some((m) => m.id === a.targetId);
+          if (h && h.m.shield && !h.extra.shield) t.push(`先打掉 ${h.m.name} 的圣盾`);
+          else if (h) t.push(`先把 ${h.m.name} 打到剩 ${h.extra.hp} 血${later ? '，后面一步正好收掉' : ''}`);
+        }
+      } else if (f.kills.length === 1) t.push(`解掉 ${body(f.kills[0].m)}${often(f.kills[0], f.n)}`);
+      if (a.type !== 'ATTACK' && f.hurt.length && !f.kills.length) {
+        const h = f.hurt[0];
+        if (f.hurt.length > 1) t.push(`${f.hurt.length} 个敌方随从一起受伤`);
+        else if (h.m.shield && !h.extra.shield) t.push(`打掉 ${h.m.name} 的圣盾`);
+        else t.push(`把 ${h.m.name} 打到剩 ${h.extra.hp} 血${best.rec.end.foes.some((m) => m.id === h.m.id) ? '，下回合更好解' : '，后面一步正好收掉'}`);
+      }
+      for (const o of f.stolen) t.push(`把 ${body(o.m)} 抢到自己这边`);
+      for (const o of f.bounced) t.push(`把 ${body(o.m)} 送回对手手牌，等于让他白花了费用`);
+      for (const o of f.morph) t.push(`把 ${body(o.m)} 变成 ${o.extra.atk}/${o.extra.hp} 的${f.random ? '随从' : o.extra.name}`);
+      if (f.silenced.length) t.push(`沉默 ${names(f.silenced.map((o) => o.m.name))}，清掉它的效果`);
+      if (f.frozen.length) t.push(`冻住 ${names(f.frozen.map((o) => o.m.name))}，对面下回合少 ${f.frozen.reduce((x, o) => x + o.m.atk, 0)} 点攻击`);
+      const face = Math.max(...f.face, 0);
+      if (face > 0) {
+        const left = Math.max(0, at(i + 1).opHp);
+        t.push(left === 0 ? '打死对手，直接获胜' : `对敌方英雄造成 ${range(f.face)} 点伤害${f.random ? '' : `，对面剩 ${left}`}`);
+      }
+      if (f.summon.length) {
+        if (f.randomSummon) t.push('召唤的随从是随机的，但总归多一个身材');
+        else {
+          const tn = f.summon.filter((m) => m.taunt);
+          t.push(`${f.summon.length > 1 ? `一次上场 ${f.summon.length} 个随从：` : '上场 '}${names(f.summon.map(body))}${tn.length ? '，嘲讽能替英雄挡刀' : ''}`);
+        }
+      }
+      const grew = f.grew.filter((o) => o.m.id !== a.attackerId);
+      if (grew.length === 1) t.push(`${grew[0].m.name} 变成 ${grew[0].extra.atk}/${grew[0].extra.hp}`);
+      else if (grew.length > 1) t.push(`${grew.length} 个随从一起变强`);
+      const heal = Math.max(...f.heal);
+      if (heal > 0) t.push(`你的英雄多 ${range(f.heal)} 点血/护甲`);
+      const draw = r0(avg(f.draw));
+      if (draw > 0) t.push(`补 ${draw} 张手牌`);
+      if (f.mana > 0) t.push(`多出 ${f.mana} 点法力，后面才够费`);
+      if (f.crystal > 0) t.push('多一个法力水晶，以后每回合都多 1 费');
+      if (f.secret > 0) t.push(a.type === 'PLAY_CARD' ? '挂上奥秘，等对手回合触发' : '还顺带挂上一个奥秘');
+      if (f.weapon && a.type !== 'ATTACK') t.push(`装备 ${f.weapon} 武器，英雄也能攻击`);
+      if (d.type === 'HERO') t.push(`变身，英雄技能换成更强的「${(d.heroPower || {}).name}」`);
+      if (d.isQuest) t.push('任务越早挂上，进度积累得越多');
+      if (!t.length && d.description) t.push(String(d.description).replace(/<[^>]+>/g, '').slice(0, 40));
+      if (!t.length) t.push('效果不大，但法力闲着也是浪费');
+      return t;
+    };
+
+    /* 分步，连续打脸合并成一条 */
+    const steps = [];
+    let firstRandom = -1;
+    best.acts.forEach((a, i) => {
+      const f = facts(best, i);
+      if (f.random && firstRandom < 0) firstRandom = i;
+      const prev = steps[steps.length - 1];
+      if (isFace(a) && prev && prev.face) {
+        prev.who.push(a.attackerId === root.players[ME].hero.entityId ? '英雄' : label(a.attackerId, i));
+        prev.dmg += Math.max(0, r0(avg(f.face)));
+        prev.last = i;
+        prev.left = at(i + 1).opHp;
+        return;
+      }
+      const s = { i, last: i, act: a, text: doText(a, i), why: why(a, i, f), random: f.random, note: '' };
+      if (isFace(a)) Object.assign(s, { face: true, who: [a.attackerId === root.players[ME].hero.entityId ? '英雄' : label(a.attackerId, i)], dmg: Math.max(0, r0(avg(f.face))), left: at(i + 1).opHp });
+      steps.push(s);
+    });
+    for (const s of steps) {
+      if (!s.face) continue;
+      s.text = `${names(s.who)} 打脸`;
+      s.why = [s.left <= 0 ? `合计 ${s.dmg} 点，打死对手，直接获胜` : `合计 ${s.dmg} 点，对面剩 ${s.left}`];
+    }
+    return { start, steps, firstRandom, facts, doText, at, isFace, opHero, handDef, cardName, label, find };
+  }
+
+  async function advise(root, opt) {
+    const res = await search(root, opt);
+    const { best, ctx, idle, breathe } = res;
+    const X = explain(root, res);
+    const { start, steps } = X;
+    const uses = (acts, id) => acts.some((a) => a.cardInstanceId === id);
+    const test = async (acts) => {
+      await breathe();
+      return judge(root, acts, ctx, best.rec && X.firstRandom >= 0 ? 4 : 2);
+    };
+    const win = best.wins > 0 && best.v > 900;
+    const sure = best.wins === best.samples;
+
+    if (!win) {
+      /* 反事实 1：攻击换个目标会怎样 */
+      let quota = 4;
+      for (const s of steps) {
+        if (s.act.type !== 'ATTACK' || quota <= 0) continue;
+        const r = play(root, best.acts.slice(0, s.i), false);
+        const vt = TV.getValidAttackTargets(r.s, s.act.attackerId);
+        const foes = snapshot(r.s).foes.filter((m) => vt.includes(m.id)).sort((a, b) => b.worth - a.worth);
+        const other = s.face ? foes[0] && foes[0].id : vt.includes(X.opHero) ? X.opHero : null;
+        if (!other) {
+          if (s.face && !foes.length && !snapshot(r.s).foes.length) s.why.push('对面没有随从可打，直接压血量');
+          continue;
+        }
+        quota -= 1;
+        const alt = best.acts.slice();
+        alt[s.i] = { ...s.act, targetId: other };
+        const j = await test(alt);
+        const w = worse(j, best);
+        const said = `${s.face}${other}${w[0]}`;
+        if (best.v - j.v > 1.5 && w.length && !steps.some((x) => x.said === said)) s.said = said;
+        if (s.said) s.note = s.face ? `为什么不去撞 ${foes[0].name}：那样${w.slice(0, 2).join('，')}。` : `为什么不打脸：那样${w.slice(0, 2).join('，')}。`;
+      }
+      /* 反事实 2：前后两步对调 */
+      quota = 4;
+      for (let k = 0; k + 1 < steps.length && quota > 0; k++) {
+        const a = steps[k];
+        const b = steps[k + 1];
+        if (a.last !== a.i || b.last !== b.i || (a.act.type === 'ATTACK' && b.act.type === 'ATTACK')) continue;
+        quota -= 1;
+        const alt = best.acts.slice();
+        [alt[a.i], alt[b.i]] = [alt[b.i], alt[a.i]];
+        const j = await test(alt);
+        const short = (s) => (s.act.type === 'PLAY_CARD' ? X.cardName(s.act) : s.act.type === 'USE_HERO_POWER' ? '英雄技能' : '攻击');
+        if (j.rec.done < alt.length) {
+          if (j.rec.done === a.i) a.order = `必须先做这步，否则${short(b)}${b.act.type === 'PLAY_CARD' ? '打不出来或没有目标' : '做不了'}。`;
+        } else {
+          const w = worse(j, best);
+          if (best.v - j.v > 2.5 && w.length) a.order = `顺序有讲究：如果先${short(b)}再${short(a)}，${w.slice(0, 2).join('，')}。`;
+        }
+      }
+    }
+
+    /* 备选思路 */
+    const alts = [];
+    const key = (j) => [r0(mean(j, 'end', (e) => e.opHp)), j.rec.end.foes.map((m) => m.id + m.hp).join(), j.rec.end.mine.map((m) => m.cardId + m.atk + m.hp).sort().join(), r0(mean(j, 'end', (e) => e.hand))].join('|');
+    const bk = key(best);
+    const seenKey = new Set([bk]);
+    const addAlt = (title, j) => {
+      if (!j || !j.acts.length || alts.length >= 2) return;
+      const k = key(j);
+      if (seenKey.has(k)) return;
+      seenKey.add(k);
+      const w = worse(j, best);
+      const g = better(j, best);
+      const gap = best.v - j.v;
+      if (!w.length && gap > 3) return;
+      const list = explain(root, { ...res, best: j }).steps.map((s) => s.text);
+      alts.push({ title, plan: list, good: g, bad: w, close: gap < 3 });
+    };
+    if (!win) {
+      const js = res.judged.filter((j) => j.acts.length && j !== best);
+      const faceJ = js.slice().sort((a, b) => mean(a, 'end', (e) => e.opHp) - mean(b, 'end', (e) => e.opHp))[0];
+      const clearJ = js.slice().sort((a, b) => mean(a, 'end', (e) => e.foeAtk) - mean(b, 'end', (e) => e.foeAtk))[0];
+      if (faceJ && mean(best, 'end', (e) => e.opHp) - mean(faceJ, 'end', (e) => e.opHp) >= 2) addAlt('更激进：多打脸', faceJ);
+      if (clearJ && mean(best, 'end', (e) => e.foeAtk) - mean(clearJ, 'end', (e) => e.foeAtk) >= 2) addAlt('更稳：多解场', clearJ);
+      if (js[0]) addAlt('另一种打法', js[0]);
+    }
+
+    /* 留牌理由 */
+    const kept = [];
+    const later = [];
+    const seenCard = new Set();
+    const hand = root.players[ME].hand.map((c) => ({ c, d: defOf(c.cardId), cost: TV.getCardCost(c, registry, root, ME) })).filter((x) => x.d).sort((a, b) => b.cost - a.cost);
+    const usedNames = new Set(best.acts.filter((a) => a.type === 'PLAY_CARD').map((a) => X.cardName(a)));
+    for (const { c, d, cost } of hand) {
+      if (uses(best.acts, c.instanceId) || seenCard.has(d.name) || win) continue;
+      seenCard.add(d.name);
+      const ck = TV.checkCardPlayable(root, ME, c.instanceId, registry, null);
+      if (!ck.playable) {
+        if (cost > start.mana && cost <= start.maxMana + 1 && start.maxMana < 10) later.push(`${d.name}（${cost} 费）`);
+        continue;
+      }
+      if (kept.length >= 3 || usedNames.has(d.name)) continue;
+      const cand = res.cands.find((x) => uses(x.acts, c.instanceId));
+      if (!cand) {
+        if (ck.needsTarget && !(ck.validTargets || []).length) kept.push({ name: d.name, why: '现在没有合适的目标。' });
+        continue;
+      }
+      const j = await test(cand.acts);
+      const i = cand.acts.findIndex((a) => a.cardInstanceId === c.instanceId);
+      const f = X.facts(j, i);
+      const w = worse(j, best);
+      const crowd = [...usedNames].filter((n) => !cand.acts.some((a) => a.type === 'PLAY_CARD' && X.cardName(a) === n));
+      const spent = best.acts.filter((a) => a.type === 'PLAY_CARD').reduce((x, a) => x + (hand.find((h) => h.c.instanceId === a.cardInstanceId) || { cost: 0 }).cost, 0);
+      const gain = f.kills.reduce((x, o) => x + (o.m.worth * o.n) / f.n, 0);
+      if (best.v - j.v < 1.5) kept.push({ name: d.name, why: '打不打差别很小，留着下回合更灵活。' });
+      else if (d.name === '幸运币') kept.push({ name: d.name, why: '这回合多 1 费换不来更好的打法，留到能提前一回合出关键牌时再用。' });
+      else if (crowd.length && spent + cost > start.mana && best.v - j.v >= 1.5) kept.push({ name: d.name, why: `法力不够两样都做，这回合先打 ${names(crowd)} 更值${w.length ? `；换成它的话，${w[0]}` : ''}。` });
+      else if (d.type === 'SPELL' && f.kills.length && gain < holdWorth(c) + 2) kept.push({ name: d.name, why: `现在打只能解掉 ${f.kills.map((o) => body(o.m)).join('、')}，用掉它不划算，留给更大的威胁。` });
+      else if (d.type === 'SPELL' && !f.kills.length && Math.max(...f.face, 0) > 0) kept.push({ name: d.name, why: `现在只能打脸 ${Math.max(...f.face)} 点，还不够斩杀，留着解随从或凑最后一击。` });
+      else if (w.length) kept.push({ name: d.name, why: `如果硬要打它，${w.slice(0, 2).join('，')}。` });
+      else kept.push({ name: d.name, why: '现在打收益不大，留到更合适的时机。' });
+    }
+
+    /* 总思路 */
+    const end = best.rec.end;
+    const killed = start.foes.filter((m) => !end.foes.some((x) => x.id === m.id));
+    const face = r0(start.opHp - mean(best, 'end', (e) => e.opHp));
+    const grow = end.mine.length - start.mine.length;
+    const danger = idle.deaths > 0;
+    let title;
+    let kind = 'tempo';
+    if (win) {
+      kind = 'win';
+      title = sure ? '这回合能直接赢' : `有机会直接赢（${best.samples} 次推演里 ${best.wins} 次成功）`;
+    } else if (!best.acts.length) {
+      kind = 'hold';
+      title = '这回合没有更好的动作了，可以结束回合';
+    } else if (danger && best.deaths < idle.deaths) {
+      kind = 'danger';
+      title = '先保命：不处理的话下回合可能被打死';
+    } else if (best.deaths === best.samples) {
+      kind = 'danger';
+      title = '局面很危险，这是能撑最久的打法';
+    } else if (killed.length && grow >= 0 && end.mine.length) title = '解掉威胁，同时保住自己的场面';
+    else if (killed.length) title = '先解场，不让对面滚起来';
+    else if (face >= 4 && face >= grow * 3) title = '场面不亏，压对面血量';
+    else if (grow > 0) title = '抢场面：先把随从铺出来';
+    else if (face > 0) title = '压一压对面血量';
+    else title = '做好准备，等下回合';
+    const af = best.rec.after;
+    const idleLoss = r0(start.myHp - mean(idle, 'after', (e) => e.myHp));
+    const summary = [];
+    if (!win) {
+      if (start.foes.length || end.foes.length) summary.push(`对面场攻 ${start.foeAtk} → ${r0(mean(best, 'end', (e) => e.foeAtk))}`);
+      if (face > 0) summary.push(`对面血量 ${start.opHp} → ${start.opHp - face}`);
+      const lose = r0(start.myHp - mean(best, 'after', (e) => e.myHp));
+      summary.push(best.acts.length && idleLoss - lose >= 2 ? `对面反打后你约剩 ${start.myHp - lose} 血（什么都不做会剩 ${Math.max(0, start.myHp - idleLoss)}）` : `对面反打后你约剩 ${start.myHp - lose} 血`);
+    }
+    const notes = [];
+    if (X.firstRandom >= 0) notes.push(`第 ${steps.findIndex((s) => X.firstRandom >= s.i && X.firstRandom <= s.last) + 1} 步结果有随机成分，打完后我会按新局面重新推演。`);
+    const os = root.players[OP].secrets.length;
+    if (os) notes.push(`对面挂着 ${os} 个奥秘，我不知道是什么，没算进去。可以先用小随从试探。`);
+    const first = best.acts[0] || null;
+    return {
+      kind, title, win, sure, summary, notes, alts, kept, later: later.slice(0, 2),
+      steps: steps.map((s) => ({ text: s.text, why: s.why, note: s.note || '', order: s.order || '', random: s.random })),
+      first, acts: best.acts, ms: res.ms(), nodes: res.nodes(),
+    };
+  }
+  return { advise, search, play, judge, run, snapshot, defOf, mask, actions, score, respond, TV, registry, ME, OP, sig };
+}
+</script>
 <script id="game-ui-module">
 'use strict';
 
@@ -166600,8 +167395,16 @@ function cardVisualClasses(def, instance) {
         openDeckGuide(resolveMatchDeck(latestState));
       } else if (act === 'mull-apply') {
         applyMulliganAdvice();
+      } else if (act === 'mark') {
+        markNext = !markNext;
+        writePref(MARK_KEY, markNext ? '1' : '0');
+        lastSig = '';
+        tick();
       }
     });
+    panel.addEventListener('toggle', (e) => {
+      if (e.target.classList && e.target.classList.contains('nb-adv-more')) advice.moreOpen = e.target.open;
+    }, true);
 
     function placePanel() {
       const mode = document.documentElement.dataset.layoutMode || 'desktop';
@@ -166623,6 +167426,7 @@ function cardVisualClasses(def, instance) {
     function fitFloatingPanel() {
       // 浮动模式：面板高度截到「结束回合」按钮上方，避免挡住按钮
       if (!panel.classList.contains('is-floating') || panel.hidden) return;
+      const phone = /^mobile/.test(document.documentElement.dataset.layoutMode || '') && !collapsed;
       const end = els.btnEndTurn;
       panel.style.maxHeight = '';
       panel.style.translate = '';
@@ -166630,7 +167434,7 @@ function cardVisualClasses(def, instance) {
       const dx = r0.left < 4 ? 4 - r0.left : r0.right > window.innerWidth - 4 ? window.innerWidth - 4 - r0.right : 0;
       const dy = r0.top < 4 ? 4 - r0.top : 0;
       if (dx || dy) panel.style.translate = `${Math.round(dx)}px ${Math.round(dy)}px`;
-      if (!end) return;
+      if (!end || phone) return; // 手机上展开是为了阅读，允许盖住场面，点标题收起
       const a = panel.getBoundingClientRect();
       const e = end.getBoundingClientRect();
       const hOverlap = !(a.right < e.left || a.left > e.right);
@@ -166682,6 +167486,194 @@ function cardVisualClasses(def, instance) {
         tag.className = 'nb-mull-tag ' + (a.keep ? 'is-keep' : 'is-swap');
         tag.textContent = a.keep ? '建议保留' : '建议换掉';
       });
+    }
+
+    /* ---------- 打法推演：后台线程 + 展示 ---------- */
+    const MARK_KEY = 'hs_newbie_mark_next_v1';
+    let markNext = readPref(MARK_KEY, '1') === '1';
+    const advice = { key: '', data: null, pending: '', prev: null, timer: 0, failed: false, moreOpen: false };
+    const advisorHost = (() => {
+      let worker = null;
+      let local = null;
+      let localCfg = '';
+      let mode = typeof createTurnAdvisor === 'function' ? 'worker' : 'off';
+      let seq = 0;
+      const waiting = new Map();
+      const config = () => {
+        const rules = registry.getCardBanRules ? registry.getCardBanRules() : {};
+        return {
+          balanceMode: registry.getBalanceMode(),
+          bannedExpansions: [...(registry.getBannedExpansions() || [])],
+          bannedCardIds: [...(rules.bannedCardIds || [])],
+          allowedCardIds: [...(rules.allowedCardIds || [])],
+        };
+      };
+      const text = (id) => (document.getElementById(id) || {}).textContent || '';
+      function boot() {
+        if (worker || mode !== 'worker') return;
+        try {
+          const src = [
+            text('game-engine-module'),
+            '\n;const __make=' + createTurnAdvisor.toString() + ';',
+            `
+            let cards=null,heroes=null,adv=null,cfg='',latest=0;
+            const E={GameEngine,TargetValidator,RuleBasedAI,CardRegistry,HeroRegistry};
+            const ch=new MessageChannel();const q=[];ch.port1.onmessage=()=>{const f=q.shift();if(f)f();};
+            const tick=()=>new Promise(r=>{q.push(r);setTimeout(()=>ch.port2.postMessage(0),0);});
+            onmessage=async(e)=>{const m=e.data;
+              if(m.init){cards=JSON.parse(m.cards);heroes=JSON.parse(m.heroes);return;}
+              latest=m.id;
+              try{const c=JSON.stringify(m.config);
+                if(!adv||c!==cfg){cfg=c;adv=__make(E,new CardRegistry(cards,m.config),new HeroRegistry(heroes));}
+                const r=await adv.advise(m.state,{...m.opt,tick,cancelled:()=>latest!==m.id});
+                postMessage({id:m.id,ok:true,r});
+              }catch(err){postMessage({id:m.id,ok:false,cancelled:String(err&&err.message)==='cancelled',error:String(err&&err.message||err)});}
+            };`,
+          ].join('');
+          const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+          worker = new Worker(url);
+          worker.onmessage = (e) => {
+            const f = waiting.get(e.data.id);
+            waiting.delete(e.data.id);
+            if (f) f(e.data);
+          };
+          worker.onerror = (e) => {
+            if (e && e.preventDefault) e.preventDefault();
+            worker = null;
+            mode = 'main';
+            for (const f of waiting.values()) f({ ok: false, error: 'worker', retry: true });
+            waiting.clear();
+          };
+          worker.postMessage({ init: true, cards: text('card-database'), heroes: text('hero-database') });
+        } catch (_e) {
+          worker = null;
+          mode = 'main';
+        }
+      }
+      let mainToken = 0;
+      async function ask(state, opt) {
+        if (mode === 'off') return { ok: false, error: 'off' };
+        boot();
+        if (mode === 'worker' && worker) {
+          const id = ++seq;
+          return new Promise((res) => {
+            waiting.set(id, res);
+            worker.postMessage({ id, state, opt, config: config() });
+          });
+        }
+        const token = ++mainToken;
+        try {
+          const c = JSON.stringify(config());
+          if (!local || localCfg !== c) {
+            localCfg = c;
+            local = createTurnAdvisor({ GameEngine, TargetValidator, RuleBasedAI }, registry, heroRegistry);
+          }
+          const r = await local.advise(state, { ...opt, budget: 900, width: 8, slice: 9, tick: () => new Promise((r2) => setTimeout(r2, 6)), cancelled: () => token !== mainToken });
+          return { ok: true, r };
+        } catch (err) {
+          return { ok: false, cancelled: String(err && err.message) === 'cancelled', error: String(err) };
+        }
+      }
+      return { ask, boot, mode: () => (worker ? 'worker' : mode) };
+    })();
+
+    const isMyIdleTurn = (st) =>
+      enabled && st && st.players && !mainMenuState.visible && st.phase === 'PLAYING' && st.mode !== 'PVP' && st.activePlayerId === 'PLAYER' &&
+      !st.pendingTracking && !st.pendingRandomCastChain && !uiState.timeline && !playerQueue.items.length && !(typeof isPvPInGame === 'function' && isPvPInGame());
+    function adviceKey(st) {
+      const p = st.players.PLAYER;
+      const o = st.players.AI;
+      const b = (l) => l.map((m) => [m.instanceId, m.attack, m.health, m.attacksThisTurn || 0, m.canAttack ? 1 : 0, m.hasDivineShield ? 1 : 0, m.isFrozen ? 1 : 0, m.isSilenced ? 1 : 0].join(':')).join('.');
+      return [st.turnNumber, p.mana, p.hand.map((c) => c.instanceId + c.cardId).join('.'), b(p.board), b(o.board), p.hero.health, p.hero.armor, o.hero.health, o.hero.armor,
+        p.heroPowerUsedThisTurn, p.heroAttacksThisTurn, p.weapon ? p.weapon.attack + '/' + p.weapon.durability : '', o.secrets.length].join('|');
+    }
+    function syncAdvice(st) {
+      if (!isMyIdleTurn(st)) {
+        if (enabled && st && st.phase === 'MULLIGAN' && st.mode !== 'PVP' && !mainMenuState.visible) advisorHost.boot();
+        if (st && st.activePlayerId !== 'PLAYER') {
+          advice.data = null;
+          advice.prev = null;
+          advice.key = '';
+          advice.pending = '';
+        }
+        return;
+      }
+      const key = adviceKey(st);
+      if (advice.key === key || advice.pending === key) return;
+      advice.pending = key;
+      advice.failed = false;
+      clearTimeout(advice.timer);
+      const seed = advice.data && advice.data.acts && advice.data.acts.length > 1 ? advice.data.acts.slice(1) : [];
+      advice.timer = setTimeout(async () => {
+        const desc = resolveMatchDeck(st);
+        const guard = setTimeout(() => {
+          if (advice.pending === key) {
+            advice.pending = '';
+            advice.key = key;
+            advice.data = null;
+            advice.failed = true;
+            lastSig = '';
+          }
+        }, 12000);
+        let res = await advisorHost.ask(st, { budget: 1500, style: (desc && desc.guide && desc.guide.style) || '中速', seed });
+        if (res.retry) res = await advisorHost.ask(st, { budget: 900, style: '中速', seed });
+        clearTimeout(guard);
+        if (advice.pending !== key) return;
+        advice.pending = '';
+        advice.key = key;
+        advice.data = res.ok ? res.r : null;
+        advice.failed = !res.ok;
+        if (!res.ok && !res.cancelled) console.warn('[turn-advisor]', res.error);
+        lastSig = '';
+        tick();
+      }, 180);
+    }
+    const adviceFresh = (st) => advice.data && !advice.pending && advice.key === adviceKey(st);
+
+    function adviceHTML(st) {
+      const d = advice.data;
+      if (!d) {
+        if (advice.failed) return '';
+        return '<section class="nb-adv is-loading"><h4>🧠 推荐打法</h4><p>正在把各种打法都试一遍……</p></section>';
+      }
+      const icon = { win: '🎯', danger: '🛟', hold: '⏹', tempo: '🧠' }[d.kind] || '🧠';
+      const steps = d.steps
+        .map((s, i) => `<li${i === 0 ? ' class="is-now"' : ''}><b>${esc(s.text)}</b>${s.why.length ? `<span>${esc(s.why.join('；'))}。</span>` : ''}${s.order ? `<em>↕ ${esc(s.order)}</em>` : ''}${s.note ? `<em>💭 ${esc(s.note)}</em>` : ''}</li>`)
+        .join('');
+      const alts = d.alts
+        .map((a) => `<div class="nb-adv-alt"><b>${esc(a.title)}</b><span>${esc(a.plan.join(' → '))}</span><small>${a.good.length ? `好处：${esc(a.good.join('，'))}。` : ''}${a.bad.length ? `代价：${esc(a.bad.join('，'))}。` : ''}${a.close ? '和推荐打法差距不大，按喜好选也行。' : ''}</small></div>`)
+        .join('');
+      const kept = d.kept.map((k) => `<li><b>${esc(k.name)}</b>：${esc(k.why)}</li>`).join('');
+      const more = alts || kept || d.later.length
+        ? `<details class="nb-adv-more"${advice.moreOpen ? ' open' : ''}><summary>为什么不那样打</summary>${kept ? `<h5>先留着的牌</h5><ul>${kept}</ul>` : ''}${alts ? `<h5>其他打法</h5>${alts}` : ''}${d.later.length ? `<p class="nb-adv-later">下回合可以考虑：${esc(d.later.join('、'))}</p>` : ''}</details>`
+        : '';
+      return `<section class="nb-adv is-${d.kind}${advice.pending ? ' is-stale' : ''}">
+        <h4><span>${icon} ${esc(d.title)}</span><button type="button" data-nb-act="mark" class="${markNext ? 'is-on' : ''}" title="在场上标出下一步">场上标记</button></h4>
+        ${steps ? `<ol>${steps}</ol>` : `<p>剩下的动作都不会让局面更好，可以点「结束回合」。</p>`}
+        ${d.summary.length ? `<p class="nb-adv-sum">打完后：${esc(d.summary.join('；'))}。</p>` : ''}
+        ${d.notes.map((n) => `<p class="nb-adv-note">${esc(n)}</p>`).join('')}
+        ${more}
+        <p class="nb-adv-foot">${advice.pending ? '局面变了，正在重新推演……' : `已按真实规则试了 ${d.nodes} 步。对手手牌未知，没算在内。`}</p>
+      </section>`;
+    }
+
+    /* 在场上标出下一步：金框 = 用谁，红框 = 打谁 */
+    function paintNext(st) {
+      const want = [];
+      if (markNext && !panel.hidden && isMyIdleTurn(st) && adviceFresh(st) && advice.data.first) {
+        const a = advice.data.first;
+        const q = (sel) => document.querySelector(sel);
+        const ent = (id) => q(`.minion-card[data-entity-id="${id}"]`) || q(`.hero-card[data-entity-id="${id}"]`) || q(`[data-entity-id="${id}"]`);
+        const src = a.type === 'PLAY_CARD' ? q(`.hand-card[data-hand-card-id="${a.cardInstanceId}"]`) || q(`[data-hand-card-id="${a.cardInstanceId}"]`)
+          : a.type === 'USE_HERO_POWER' ? q('.player-bottom-area .hero-power-btn') || q('.player-bottom-area .hero-power-wrap') : ent(a.attackerId);
+        if (src) want.push([src, 'nb-next-src']);
+        const tgt = a.targetId ? ent(a.targetId) : null;
+        if (tgt) want.push([tgt, 'nb-next-tgt']);
+      }
+      for (const cls of ['nb-next-src', 'nb-next-tgt']) document.querySelectorAll('.' + cls).forEach((n) => {
+        if (!want.some(([el, c]) => el === n && c === cls)) n.classList.remove(cls);
+      });
+      for (const [el, cls] of want) if (!el.classList.contains(cls)) el.classList.add(cls);
     }
 
     /* ---------- 每回合提示 ---------- */
@@ -166826,7 +167818,7 @@ function cardVisualClasses(def, instance) {
       const p = state.players.PLAYER;
       const o = state.players.AI;
       return [
-        enabled, collapsed, mainMenuState.visible, state.phase, state.activePlayerId, state.turnNumber, p.mana, p.maxMana,
+        advice.key, advice.pending, markNext, enabled, collapsed, mainMenuState.visible, state.phase, state.activePlayerId, state.turnNumber, p.mana, p.maxMana,
         p.hand.map((c) => c.instanceId).join('.'), p.board.map((m) => `${m.instanceId}:${m.attack}:${m.health}:${m.attacksThisTurn || 0}`).join('.'),
         o.board.map((m) => `${m.instanceId}:${m.attack}:${m.health}:${m.keywords.join('')}`).join('.'),
         p.hero.health, p.hero.armor, o.hero.health, o.hero.armor, p.heroPowerUsedThisTurn, p.heroAttacksThisTurn,
@@ -166856,6 +167848,7 @@ function cardVisualClasses(def, instance) {
       const desc = resolveMatchDeck(state);
       panel.hidden = false;
       panel.classList.toggle('is-collapsed', collapsed);
+      panel.classList.toggle('is-playing', state.phase === 'PLAYING');
       let html = '';
       let urgent = false;
 
@@ -166882,25 +167875,34 @@ function cardVisualClasses(def, instance) {
         }
       } else if (state.phase === 'PLAYING' && state.activePlayerId === 'PLAYER' && !state.pendingTracking && !uiState.timeline) {
         const r = turnTips(state, desc);
-        urgent = r.urgent;
-        html = r.tips.map((t) => `<p class="nb-tip ${t.cls}">${t.html}</p>`).join('') + stagePlan(state, desc);
+        const adv = adviceHTML(state);
+        const solved = !!advice.data;
+        urgent = solved ? advice.data.kind === 'win' || advice.data.kind === 'danger' : r.urgent;
+        // 有推演结果时，“怎么出牌”以推演为准，只保留它没讲到的提示
+        const rest = adv && !advice.failed ? r.tips.filter((t) => !/斩杀！|对面有嘲讽|还能攻击，合计|威胁最大|现在能出的牌|用满法力的一种出法|别浪费法力|能做的都做完了|血量偏低/.test(t.html)) : r.tips;
+        const tipHTML = rest.map((t) => `<p class="nb-tip ${t.cls}">${t.html}</p>`);
+        html = (tipHTML.shift() || '') + adv + tipHTML.join('') + stagePlan(state, desc);
       } else if (state.phase === 'PLAYING' && state.activePlayerId !== 'PLAYER') {
         html = `<p class="nb-tip info">对手回合中。看看对手打了什么：右侧事件日志记录每一步，左侧记牌器里有“对手已出牌”。</p>${stagePlan(state, desc)}`;
       } else {
         html = '<p class="nb-tip info">正在结算……</p>';
       }
+      const keepTop = body.scrollTop;
       body.innerHTML = html;
+      body.scrollTop = keepTop;
       if (dot) dot.hidden = !(collapsed && urgent);
       panel.classList.toggle('has-urgent', urgent);
       const titleBtn = panel.querySelector('.nb-coach-title');
       if (titleBtn) {
-        const lethal = /斩杀！/.test(html);
-        const danger = /危险/.test(html);
+        const solved = state.phase === 'PLAYING' && state.activePlayerId === 'PLAYER' ? advice.data : null;
+        const lethal = solved ? solved.kind === 'win' : /斩杀！/.test(html);
+        const danger = solved ? solved.kind === 'danger' : /危险/.test(html);
         let short = '';
         if (state.phase === 'MULLIGAN') short = '换牌建议';
         else if (state.activePlayerId !== 'PLAYER') short = '对手回合';
         else if (lethal) short = '🎯 斩杀！';
         else if (danger) short = '⚠ 危险';
+        else if (solved) short = solved.steps.length ? '看打法' : '可以结束';
         else {
           const m = html.match(/现在能出的牌[^<]*<b>/) ? state.players.PLAYER.hand.filter((c) => evaluateCardPlayable(state, c).playable).length : 0;
           short = m ? `可出 ${m} 张` : '';
@@ -166912,6 +167914,12 @@ function cardVisualClasses(def, instance) {
 
     function tick() {
       const st = latestState;
+      try {
+        syncAdvice(st);
+        paintNext(st);
+      } catch (err) {
+        console.warn('[turn-advisor]', err);
+      }
       const sig = signature(st);
       if (sig === lastSig) return;
       lastSig = sig;
@@ -166948,6 +167956,11 @@ function cardVisualClasses(def, instance) {
       if (attackers.length) items.push(`<b>${attackers.length}</b> 个随从还能攻击：${attackers.slice(0, 4).map(esc).join('、')}`);
       if (heroAtk) items.push('你的英雄还能攻击');
       if (!items.length) return false;
+      if (adviceFresh(state)) {
+        // 推演认为没有更好的动作，就不再啰嗦
+        if (!advice.data.steps.length) return false;
+        items.unshift(`推荐打法还没打完：<b>${esc(advice.data.steps.slice(0, 2).map((x) => x.text).join(' → '))}</b>`);
+      }
       if (!confirmEl) {
         confirmEl = document.createElement('div');
         confirmEl.className = 'nb-modal nb-confirm';
