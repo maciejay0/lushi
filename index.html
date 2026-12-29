@@ -30135,6 +30135,25 @@ html[data-perf-mode="true"] .hero-card.taunt-blocked-hover {
     html[data-layout-mode="mobile-landscape"] #nb-pick{margin:2px auto 4px;padding:4px 10px;font-size:11.5px;line-height:1.35;max-width:92%}
     html[data-layout-mode="mobile-landscape"] #nb-pick h4{font-size:12px;margin-bottom:1px}
     html[data-layout-mode="mobile-portrait"] #nb-pick{font-size:12.5px;max-height:34vh;overflow-y:auto}
+    /* ===== 省性能光效：光画在单独一层里只改透明度，不再每帧重算滤镜 ===== */
+    html:not([data-perf-mode="true"]) .hand-card.playable > .sculpted-face,html:not([data-perf-mode="true"]) .hand-card.selected > .sculpted-face{filter:none!important;animation:none!important}
+    html:not([data-perf-mode="true"]) .hand-card:is(.playable,.selected):has(> .sculpted-face)::after{
+      --hc:#86efac;--hh:#4ade80;--hm:#22c55e;--he:#16a34a;
+      content:""!important;display:block!important;position:absolute!important;inset:3.5% 3% 2.5%!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;transform:none!important;filter:none!important;z-index:-1!important;pointer-events:none;
+      border-radius:13cqw 13cqw 9cqw 9cqw!important;background:var(--hm)!important;
+      box-shadow:0 0 1cqw 1.6cqw var(--hc),0 0 3cqw 3cqw var(--hh),0 0 8cqw 4cqw var(--hm),0 0 14cqw 5cqw color-mix(in srgb,var(--he) 60%,transparent)!important;
+      will-change:opacity;animation:nbHalo 1.3s ease-in-out infinite alternate!important}
+    html:not([data-perf-mode="true"]) .hand-card:is(.playable,.selected).type-MINION:has(> .sculpted-face)::after{border-radius:42cqw 42cqw 9cqw 9cqw/30cqw 30cqw 9cqw 9cqw!important}
+    html:not([data-perf-mode="true"]) .hand-card:is(.combo-ready,.synergy-dragon-ready,.synergy-mech-ready,.synergy-highlander-ready,.synergy-condition-ready,.playable.synergy-elemental-ready,.battlecry-target-ready,.combined-choice,.selected:not(.choose-one)):has(> .sculpted-face)::after{--hc:#fef08a;--hh:#fde047;--hm:#facc15;--he:#f59e0b}
+    @keyframes nbHalo{from{opacity:.62}to{opacity:1}}
+    html:not([data-perf-mode="true"]) #arena-root #btn-end-turn.no-moves:enabled{animation:none!important}
+    html:not([data-perf-mode="true"]) #arena-root #btn-end-turn.no-moves:enabled::after{content:"";position:absolute;inset:-2px;border-radius:12%/35%;pointer-events:none;box-shadow:0 0 18px 8px #53ff89;will-change:opacity;animation:nbHalo2 1.8s ease-in-out infinite alternate}
+    @keyframes nbHalo2{from{opacity:.2}to{opacity:1}}
+    @media (prefers-reduced-motion:reduce){html .hand-card::after,html #arena-root #btn-end-turn::after{animation:none!important}}
+    html body #arena-root .nb-next-src.nb-next-src.nb-next-src{animation:none}
+    /* 棋盘余烬/寒气的明暗动画会让整张棋盘每帧重画：固定在中间亮度 */
+    html :is(.ice-pulse,.org-embers,.nax-vapor,.br-breath,.ug-breath){animation:none!important;opacity:.76}
+    html .ice-pulse{opacity:.67}
 </style>
 </head>
 <body>
